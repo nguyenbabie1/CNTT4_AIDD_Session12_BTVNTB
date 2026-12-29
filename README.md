@@ -1,6 +1,6 @@
 # Đặt phòng họp (`meeting-room-booking`)
 
-- **Địa chỉ bản chạy thật (v0.2):** `https://<dien-url-ban-chay-render-cua-ban>.onrender.com` *(cập nhật link thật sau khi deploy theo `docs/deploy.md`)*
+- **Địa chỉ bản chạy thật (v0.2):** `https://cntt4-aidd-session12-btvntb.onrender.com` *(cập nhật link thật sau khi deploy theo `docs/deploy.md`)*
 
 ---
 
