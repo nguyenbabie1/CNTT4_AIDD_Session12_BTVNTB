@@ -190,8 +190,12 @@ createServer(async (request, response) => {
     for await (const chunk of request) raw += chunk;
     let scope = 'single';
     if (raw.trim()) {
-      const parsed = JSON.parse(raw);
-      if (parsed?.scope === 'following') scope = 'following';
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed?.scope === 'following') scope = 'following';
+      } catch {
+        return send(response, 400, {error: 'Dữ liệu gửi lên không hợp lệ'});
+      }
     }
 
     const existing = db.prepare(

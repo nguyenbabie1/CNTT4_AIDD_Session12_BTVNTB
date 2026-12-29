@@ -37,7 +37,7 @@ export default function MyBookingsView() {
         headers: {'content-type': 'application/json'},
         body: JSON.stringify({scope}),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'Không thể hủy lịch');
       const cancelledIds = new Set(
         Array.isArray(result.cancelledIds) ? result.cancelledIds : [confirmTarget.id],
