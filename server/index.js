@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {extname, join, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {generateWeeklyDates} from '../src/date.js';
+import {evaluateCancelEligibility} from './cancel-rules.js';
 import {db} from './db.js';
 
 const distDir = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
@@ -193,8 +194,15 @@ createServer(async (request, response) => {
       if (parsed?.scope === 'following') scope = 'following';
     }
 
-    const existing = db.prepare('SELECT id, status, series_id AS seriesId, date FROM bookings WHERE id = ?').get(bookingId);
+    const existing = db.prepare(
+      'SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?',
+    ).get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+
+    const eligibility = evaluateCancelEligibility(existing);
+    if (!eligibility.allowed) {
+      return send(response, eligibility.statusCode, {error: eligibility.error});
+    }
 
     let cancelledIds = [];
     if (scope === 'following' && existing.seriesId) {
