@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {after, before, test} from 'node:test';
+import {after, before, describe, test} from 'node:test';
 import {startTestServer} from './support/app-server.js';
 
 let app;
@@ -69,4 +69,117 @@ test('rejects cancelling following occurrences when target booking is already ca
   assert.equal(reloadedSeries[0].status, 'cancelled');
   assert.equal(reloadedSeries[1].status, 'booked');
   assert.equal(reloadedSeries[2].status, 'booked');
+});
+
+describe('started booking cancellation rules (fixed clock 2026-12-20T09:00:00)', () => {
+  let timedApp;
+
+  before(async () => {
+    timedApp = await startTestServer({APP_NOW: '2026-12-20T09:00:00'});
+  });
+
+  after(async () => {
+    await timedApp.stop();
+  });
+
+  test('rejects cancelling a booking that already started in the past', async () => {
+    const createResponse = await timedApp.book({
+      roomId: 1,
+      date: '2026-12-20',
+      startTime: '08:00',
+      endTime: '09:00',
+      title: 'Past booking',
+    });
+    assert.equal(createResponse.status, 201);
+
+    const created = (await timedApp.listBookings()).find((item) => item.title === 'Past booking');
+    assert.ok(created);
+
+    const cancelResponse = await timedApp.api(`/api/bookings/${created.id}/cancel`, 'PATCH', {
+      scope: 'single',
+    });
+    assert.equal(cancelResponse.status, 409);
+    assert.match(cancelResponse.body.error, /đã bắt đầu/i);
+
+    const reloaded = (await timedApp.listBookings()).find((item) => item.id === created.id);
+    assert.equal(reloaded.status, 'booked');
+  });
+
+  test('rejects cancelling at exact start time boundary while allowing 1 minute later', async () => {
+    assert.equal(
+      (
+        await timedApp.book({
+          roomId: 2,
+          date: '2026-12-20',
+          startTime: '09:00',
+          endTime: '10:00',
+          title: 'Exact start boundary',
+        })
+      ).status,
+      201,
+    );
+    assert.equal(
+      (
+        await timedApp.book({
+          roomId: 3,
+          date: '2026-12-20',
+          startTime: '09:01',
+          endTime: '10:00',
+          title: 'One minute in future',
+        })
+      ).status,
+      201,
+    );
+
+    const all = await timedApp.listBookings();
+    const boundaryBooking = all.find((item) => item.title === 'Exact start boundary');
+    const futureBooking = all.find((item) => item.title === 'One minute in future');
+
+    const boundaryCancel = await timedApp.api(`/api/bookings/${boundaryBooking.id}/cancel`, 'PATCH', {
+      scope: 'single',
+    });
+    assert.equal(boundaryCancel.status, 409);
+    assert.match(boundaryCancel.body.error, /đã bắt đầu/i);
+
+    const futureCancel = await timedApp.api(`/api/bookings/${futureBooking.id}/cancel`, 'PATCH', {
+      scope: 'single',
+    });
+    assert.equal(futureCancel.status, 200);
+
+    const reloaded = await timedApp.listBookings();
+    assert.equal(reloaded.find((item) => item.id === boundaryBooking.id).status, 'booked');
+    assert.equal(reloaded.find((item) => item.id === futureBooking.id).status, 'cancelled');
+  });
+
+  test('rejects cancelling following occurrences when target occurrence already started', async () => {
+    const createResponse = await timedApp.book({
+      roomId: 1,
+      date: '2026-12-20',
+      startTime: '08:30',
+      endTime: '09:30',
+      title: 'Started series',
+      repeatWeekly: true,
+      weeks: 3,
+    });
+    assert.equal(createResponse.status, 201);
+
+    const seriesItems = (await timedApp.listBookings()).filter(
+      (item) => item.title === 'Started series',
+    );
+    assert.equal(seriesItems.length, 3);
+
+    const cancelResponse = await timedApp.api(`/api/bookings/${seriesItems[0].id}/cancel`, 'PATCH', {
+      scope: 'following',
+    });
+    assert.equal(cancelResponse.status, 409);
+    assert.match(cancelResponse.body.error, /đã bắt đầu/i);
+
+    const reloadedSeries = (await timedApp.listBookings()).filter(
+      (item) => item.title === 'Started series',
+    );
+    assert.deepEqual(
+      reloadedSeries.map((item) => item.status),
+      ['booked', 'booked', 'booked'],
+    );
+  });
 });
