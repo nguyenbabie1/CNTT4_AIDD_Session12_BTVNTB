@@ -48,6 +48,7 @@ export default function MyBookingsView() {
       setConfirmTarget(null);
     } catch (err) {
       setError(err.message);
+      setConfirmTarget(null);
     } finally {
       setCancelling(false);
     }
