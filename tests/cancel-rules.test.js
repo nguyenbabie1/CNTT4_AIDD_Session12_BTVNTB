@@ -153,10 +153,10 @@ describe('started booking cancellation rules (fixed clock 2026-12-20T09:00:00)',
 
   test('rejects cancelling following occurrences when target occurrence already started', async () => {
     const createResponse = await timedApp.book({
-      roomId: 1,
+      roomId: 2,
       date: '2026-12-20',
-      startTime: '08:30',
-      endTime: '09:30',
+      startTime: '07:30',
+      endTime: '08:30',
       title: 'Started series',
       repeatWeekly: true,
       weeks: 3,

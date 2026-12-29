@@ -6,68 +6,68 @@ TAP version 13
 # Subtest: đặt được một lịch hợp lệ
 ok 1 - đặt được một lịch hợp lệ
   ---
-  duration_ms: 933.3328
+  duration_ms: 982.6076
   type: 'test'
   ...
 # Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
 ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
   ---
-  duration_ms: 21.6321
+  duration_ms: 25.8854
   type: 'test'
   ...
 # Subtest: đặt chồng giờ cùng phòng bị từ chối
 ok 3 - đặt chồng giờ cùng phòng bị từ chối
   ---
-  duration_ms: 47.202
+  duration_ms: 42.5726
   type: 'test'
   ...
 # Subtest: hai lịch liền kề đều được nhận
 ok 4 - hai lịch liền kề đều được nhận
   ---
-  duration_ms: 64.1571
+  duration_ms: 52.489
   type: 'test'
   ...
 # Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
 ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
   ---
-  duration_ms: 65.0117
+  duration_ms: 72.6376
   type: 'test'
   ...
 # Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
 ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
   ---
-  duration_ms: 33.6583
+  duration_ms: 40.5576
   type: 'test'
   ...
 # Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
 ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
   ---
-  duration_ms: 66.6162
+  duration_ms: 66.8473
   type: 'test'
   ...
 # Subtest: hủy lịch không tồn tại trả 404
 ok 8 - hủy lịch không tồn tại trả 404
   ---
-  duration_ms: 14.9593
+  duration_ms: 14.9419
   type: 'test'
   ...
 # Subtest: rejects cancelling an already cancelled single booking with 409
 ok 9 - rejects cancelling an already cancelled single booking with 409
   ---
-  duration_ms: 947.8796
+  duration_ms: 982.332
   type: 'test'
   ...
 # Subtest: rejects cancelling following occurrences when target booking is already cancelled
 ok 10 - rejects cancelling following occurrences when target booking is already cancelled
   ---
-  duration_ms: 108.0385
+  duration_ms: 104.4119
   type: 'test'
   ...
 # Subtest: started booking cancellation rules (fixed clock 2026-12-20T09:00:00)
     # Subtest: rejects cancelling a booking that already started in the past
     not ok 1 - rejects cancelling a booking that already started in the past
       ---
-      duration_ms: 75.208
+      duration_ms: 82.366
       type: 'test'
       location: 'C:\\Users\\HCLaptop.com\\Downloads\\meeting-room-booking-s12\\tests\\cancel-rules.test.js:85:3'
       failureType: 'testCodeFailure'
@@ -92,7 +92,7 @@ ok 10 - rejects cancelling following occurrences when target booking is already 
     # Subtest: rejects cancelling at exact start time boundary while allowing 1 minute later
     not ok 2 - rejects cancelling at exact start time boundary while allowing 1 minute later
       ---
-      duration_ms: 90.4581
+      duration_ms: 88.6721
       type: 'test'
       location: 'C:\\Users\\HCLaptop.com\\Downloads\\meeting-room-booking-s12\\tests\\cancel-rules.test.js:108:3'
       failureType: 'testCodeFailure'
@@ -115,7 +115,7 @@ ok 10 - rejects cancelling following occurrences when target booking is already 
     # Subtest: rejects cancelling following occurrences when target occurrence already started
     not ok 3 - rejects cancelling following occurrences when target occurrence already started
       ---
-      duration_ms: 62.8133
+      duration_ms: 62.9768
       type: 'test'
       location: 'C:\\Users\\HCLaptop.com\\Downloads\\meeting-room-booking-s12\\tests\\cancel-rules.test.js:154:3'
       failureType: 'testCodeFailure'
@@ -138,7 +138,7 @@ ok 10 - rejects cancelling following occurrences when target booking is already 
     1..3
 not ok 11 - started booking cancellation rules (fixed clock 2026-12-20T09:00:00)
   ---
-  duration_ms: 1012.3315
+  duration_ms: 953.8249
   type: 'suite'
   location: 'C:\\Users\\HCLaptop.com\\Downloads\\meeting-room-booking-s12\\tests\\cancel-rules.test.js:74:1'
   failureType: 'subtestsFailed'
@@ -153,4 +153,4 @@ not ok 11 - started booking cancellation rules (fixed clock 2026-12-20T09:00:00)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2930.857
+# duration_ms 3011.7479
